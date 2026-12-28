@@ -193,7 +193,18 @@ function App() {
           </header>
           <div className="copy">
             <div className="eyebrow label flex items-center">
-              <span className="star">✳</span> Developer Portfolio
+              <span className="star" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path d="M10 0v20M0 10h20M3 3l14 14M3 17L17 3" />
+                </svg>
+              </span>{" "}
+              Developer Portfolio
             </div>
             <h1>
               <span>

@@ -61,27 +61,36 @@ svg {
   width: 100%;
   height: 100%;
 }
+
 .picture {
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
+.copy {
+  position: relative;
+  z-index: 1;
+}
+.markers,
+.rail {
+  z-index: 2;
+}
 .art {
-  background-image: url(/angel.webp);
+  background-image: var(--print, url(/print.webp));
+  background-size: var(--width, auto) auto;
+  background-position: var(--offset, center) var(--top, center);
   background-repeat: no-repeat;
+}
+.art.original {
+  background-image: url(/angel.webp);
   transform: scaleX(-1);
-  opacity: 0;
-  transition: opacity 1.15s;
+  background-position: var(--reverse, center) var(--top, center);
 }
-.loaded {
-  opacity: 1;
-}
-.fallback {
-  background-image: var(--fallback);
+.art.original canvas {
+  visibility: hidden;
 }
 .art canvas {
-  transform: scaleX(-1);
   opacity: 0;
-  transition: opacity 0.55s;
+  transition: opacity 0.25s;
 }
 .picture:after {
   content: "";
