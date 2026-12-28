@@ -1,0 +1,26 @@
+{
+  "name": "digital-engraving",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "motion": "^12.23.0",
+    "@fontsource/italiana": "^5.2.0",
+    "@fontsource/eb-garamond": "^5.2.0",
+    "lucide-react": "^0.540.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "vite": "^7.1.0",
+    "typescript": "^5.9.0",
+    "@tailwindcss/vite": "4.1.13",
+    "tailwindcss": "4.1.13"
+  }
+}
