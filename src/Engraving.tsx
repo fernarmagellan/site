@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useId, useEffect, useRef } from "react";
 import { printFallback } from "./plate";
 import fragment from "./print.frag?raw";
 
@@ -37,8 +37,6 @@ function renderer(gl: WebGL2RenderingContext, map: HTMLImageElement) {
   const loc = (name: string) => gl.getUniformLocation(program, name);
   const u = {
     size: loc("size"),
-    scale: loc("scale"),
-    anchor: loc("anchor"),
     pointer: loc("pointer"),
     time: loc("time"),
     pressure: loc("pressure"),
@@ -48,8 +46,6 @@ function renderer(gl: WebGL2RenderingContext, map: HTMLImageElement) {
     draw(
       w: number,
       h: number,
-      anchor: number,
-      aspect: number,
       x: number,
       y: number,
       t: number,
@@ -58,8 +54,6 @@ function renderer(gl: WebGL2RenderingContext, map: HTMLImageElement) {
     ) {
       gl.viewport(0, 0, w, h);
       gl.uniform2f(u.size, w, h);
-      gl.uniform2f(u.scale, w / h / aspect, 2050 / 1270 / aspect);
-      gl.uniform1f(u.anchor, anchor);
       gl.uniform2f(u.pointer, x, y);
       gl.uniform1f(u.time, t);
       gl.uniform1f(u.pressure, p);
@@ -73,8 +67,14 @@ function renderer(gl: WebGL2RenderingContext, map: HTMLImageElement) {
   };
 }
 
-type Settings = { original: boolean; paused: boolean; density: number };
+type Settings = {
+  original: boolean;
+  paused: boolean;
+  density: number;
+  profile: string;
+};
 export function Engraving(props: Settings) {
+  const maskId = useId();
   const canvas = useRef<HTMLCanvasElement>(null);
   const settings = useRef(props);
   const redraw = useRef(() => {});
@@ -101,9 +101,7 @@ export function Engraving(props: Settings) {
       ty = y,
       pressure = 0,
       hover = 0;
-    let anchor = 0.54,
-      aspect = 2.01,
-      cachedDensity = 0.19;
+    let cachedDensity = 0.19;
     let pending = 0;
 
     function hide() {
@@ -163,14 +161,14 @@ export function Engraving(props: Settings) {
       }
       const w = gl.drawingBufferWidth,
         h = gl.drawingBufferHeight;
-      gpu.draw(w, h, anchor, aspect, x, y, time, pressure, density);
+      gpu.draw(w, h, x, y, time, pressure, density);
       // A context can exist even when the texture or framebuffer is unusable.
       // Check a strip across the face once per resize/restore, never per frame.
       if (!verified) {
         const width = Math.min(w, Math.ceil(w * 0.36));
         const pixels = new Uint8Array(width * 4);
         gl.readPixels(
-          Math.floor(w * anchor - width / 2),
+          Math.floor(w * 0.53 - width / 2),
           Math.floor(h * 0.52),
           width,
           1,
@@ -196,21 +194,6 @@ export function Engraving(props: Settings) {
       const w = box.clientWidth,
         h = box.clientHeight;
       if (!w || !h) return;
-      anchor = matchMedia("(max-width:760px),(max-aspect-ratio:103/100)")
-        .matches
-        ? 0.54
-        : 0.69;
-      aspect = Math.max((w / h) * 1.27, 2.01);
-      box.style.setProperty("--width", aspect * h + "px");
-      box.style.setProperty("--offset", w * anchor - 0.55 * aspect * h + "px");
-      box.style.setProperty(
-        "--reverse",
-        w * (1 - anchor) - 0.45 * aspect * h + "px",
-      );
-      box.style.setProperty(
-        "--top",
-        h * (0.48 - (0.583 * aspect * 1270) / 2050) + "px",
-      );
       if (!visible) return;
       const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (w * h)));
       const width = Math.round(w * dpr),
@@ -284,7 +267,7 @@ export function Engraving(props: Settings) {
       ready = true;
       init();
     };
-    image.src = "./relief.jpg";
+    image.src = "./helena-tone.jpg";
     return () => {
       image.onload = null;
       window.clearTimeout(pending);
@@ -305,10 +288,35 @@ export function Engraving(props: Settings) {
   return (
     <div
       className={props.original ? "art original" : "art"}
-      role="img"
-      aria-label="Detail of The Fallen Angel by Alexandre Cabanel, mirrored"
+      role="group"
+      aria-label="Napoleon on Saint Helena"
     >
       <canvas ref={canvas} />
+      <svg
+        className="figure"
+        viewBox="0 0 549 364"
+        preserveAspectRatio="none"
+        aria-label="Napoleon on Saint Helena"
+      >
+        <defs>
+          <clipPath id={maskId}>
+            <path d="M259 93 Q255 87 261 76 Q270 58 295 68 L324 84 L320 92 L310 98 L327 100 L339 105 L352 101 L362 109 L385 138 Q398 154 389 169 L377 186 L398 195 L413 208 L402 224 L390 230 L366 226 L357 246 L345 286 L334 311 L334 319 L317 333 Q297 338 305 324 L312 305 L319 276 L325 232 L316 226 L280 225 L288 250 L281 260 L273 237 L268 225 L255 226 L248 253 L233 291 L231 302 L215 303 L194 310 Q170 315 179 305 L210 286 L222 248 L233 210 L257 193 L261 185 L256 171 L261 156 L255 145 L268 138 L273 121 L266 115 L268 106 Z" />
+          </clipPath>
+        </defs>
+        <a
+          href={props.profile}
+          aria-label="Napoleon — open fernarmagellan on GitHub"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <image
+            href="./helena.webp"
+            width="549"
+            height="364"
+            clipPath={"url(#" + maskId + ")"}
+          />
+        </a>
+      </svg>
     </div>
   );
 }

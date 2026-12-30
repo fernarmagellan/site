@@ -75,15 +75,12 @@ svg {
   z-index: 2;
 }
 .art {
-  background-image: var(--print, url(/print.webp));
-  background-size: var(--width, auto) auto;
-  background-position: var(--offset, center) var(--top, center);
+  background-image: var(--print, url(/helena-print.webp));
+  background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 .art.original {
-  background-image: url(/angel.webp);
-  transform: scaleX(-1);
-  background-position: var(--reverse, center) var(--top, center);
+  background-image: url(/helena.webp);
 }
 .art.original canvas {
   visibility: hidden;
@@ -207,8 +204,7 @@ nav a,
   align-items: center;
   gap: 14px;
 }
-.star:after,
-.caption:before {
+.star:after {
   content: "";
   width: 42px;
   height: 1px;
@@ -219,7 +215,6 @@ h1,
 h2,
 h3,
 .explore,
-.caption,
 .about a,
 .controls {
   font-family: "EB Garamond", serif;
@@ -284,27 +279,6 @@ strong {
 }
 .floor svg {
   color: var(--gold);
-}
-.caption {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  white-space: nowrap;
-  font-size: 18px;
-}
-.caption span {
-  font: 12px Arial;
-  color: #aaa9a1;
-}
-.caption:before {
-  order: 1;
-  width: 26px;
-}
-.caption span {
-  order: 2;
 }
 .freeze:disabled {
   opacity: 0.35;
@@ -437,7 +411,7 @@ h2 {
 .cut {
   position: absolute;
   inset: 0;
-  background: url(/angel.webp);
+  background: url(/helena.webp);
   background-size: auto 155%;
   filter: grayscale(1) contrast(1.6);
   z-index: -2;
@@ -656,17 +630,6 @@ small {
   .floor > a:first-child {
     display: none;
   }
-  .caption {
-    position: static;
-    transform: none;
-    display: block;
-    font-size: 16px;
-  }
-  .caption span {
-    display: block;
-    font-size: 10px;
-    margin-top: 2px;
-  }
   .page {
     padding: 55px 0;
   }
@@ -702,5 +665,269 @@ small {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
+  }
+}
+.art {
+  inset: 0 auto auto 69%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 549/364;
+  transform: translateX(-53%);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 22%,
+    #000 89%,
+    transparent
+  );
+}
+.lab .art {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.figure image {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.38s,
+    filter 0.38s;
+  filter: saturate(0.85) brightness(1.15);
+}
+.figure a:is(:hover, :focus-visible, :active) image {
+  opacity: 1;
+}
+.figure a:is(:hover, :focus-visible, :active) {
+  filter: drop-shadow(0 0 6px #eec787ad);
+}
+.original .figure image {
+  filter: brightness(1.4);
+}
+.figure a:focus-visible {
+  outline: none;
+}
+.picture:after {
+  pointer-events: none;
+}
+.copy {
+  pointer-events: none;
+}
+.copy a,
+.copy button {
+  pointer-events: auto;
+}
+.pin0 {
+  left: 79%;
+  top: 29%;
+}
+.pin1 {
+  right: 44%;
+  top: 64%;
+}
+.floor {
+  bottom: 26px;
+  height: 74px;
+}
+.player {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(385px, 100%);
+  border-radius: 18px;
+  border: 1px solid #d9bd8859;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(112deg, #23201bd9, #0d0d0de8);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 9px 28px #0005;
+}
+.record {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #766753;
+  background:
+    repeating-radial-gradient(circle, #0002 0 1px, #0009 1px 2px),
+    conic-gradient(
+      #141414,
+      #706557,
+      #151515 25%,
+      #151515 50%,
+      #72685b,
+      #161616 75%
+    );
+  animation: turn 5s linear infinite paused;
+}
+.record:before {
+  content: "";
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #111 0 12%,
+    #cfaf7c 14% 57%,
+    #896e48 58% 60%,
+    #cfaf7c 62%
+  );
+}
+.playing .record {
+  animation-play-state: running;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.track {
+  flex: 1;
+  min-width: 0;
+}
+.trackname {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: baseline;
+  font: 20px "EB Garamond";
+  color: var(--paper);
+}
+.trackname small {
+  font: 12px Arial;
+  margin: 0;
+  color: var(--gold);
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 10px monospace;
+  color: #c4bfb5;
+}
+.timeline input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  appearance: none;
+  height: 24px;
+  cursor: pointer;
+  margin: 0;
+}
+.timeline input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gold);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.timeline input::-moz-range-thumb {
+  background: var(--gold);
+  border: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.player button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #141210;
+  flex: none;
+}
+.player button:hover {
+  background: var(--gold);
+}
+.player button svg {
+  color: inherit;
+}
+@media (max-width: 980px) {
+  .player {
+    width: min(336px, 100%);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .record {
+    width: 40px;
+  }
+  .trackname {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 103/100) {
+  .hero {
+    min-height: 800px;
+  }
+  .picture,
+  .markers {
+    height: 53%;
+    top: 2%;
+  }
+  .art {
+    left: 50%;
+  }
+  .pin0 {
+    left: 72%;
+    top: 36%;
+  }
+  .rail {
+    top: 36%;
+  }
+  .copy {
+    margin-bottom: 113px;
+  }
+  .floor {
+    bottom: 14px;
+  }
+  .freeze {
+    position: absolute;
+    right: 0;
+    bottom: 111px;
+    min-height: 44px;
+  }
+  .picture:after {
+    background: linear-gradient(
+      #080807,
+      transparent 23%,
+      transparent 64%,
+      #080807 99%
+    );
+  }
+  .player {
+    width: min(390px, 100%);
+  }
+}
+@media (max-width: 385px) {
+  .player {
+    gap: 8px;
+    padding: 10px;
+  }
+  .record {
+    width: 32px;
+  }
+  .trackname {
+    font-size: 16px;
+  }
+  .trackname small {
+    font-size: 10px;
+  }
+  .freeze {
+    gap: 4px;
+  }
+  .explore {
+    gap: 10px;
   }
 }

@@ -14,10 +14,5 @@ export function printFallback(plate: HTMLCanvasElement, density: number) {
       d[i] = d[i + 1] = d[i + 2] = 7 + 45 * t + (line ? 187 : 0);
     }
   ctx.putImageData(pixels, 0, 0);
-  ctx.save();
-  ctx.translate(w, 0);
-  ctx.scale(-1, 1);
-  ctx.drawImage(plate, 0, 0);
-  ctx.restore();
   return plate.toDataURL("image/webp", 0.9);
 }

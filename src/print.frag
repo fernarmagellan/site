@@ -1,8 +1,8 @@
 #version 300 es
 precision highp float;
 uniform sampler2D plate;
-uniform vec2 size, pointer, scale;
-uniform float time, pressure, density, anchor;
+uniform vec2 size, pointer;
+uniform float time, pressure, density;
 out vec4 color;
 float noise(vec2 p){
  vec3 q=fract(p.xyx*.1031);
@@ -21,12 +21,12 @@ void main(){
  float r=length(delta);
  float ink=pressure*exp(-r*r*48.);
  vec2 flow=vec2(sin(29.*delta.y+time*2.),cos(27.*delta.x-time*1.6));
- vec2 st=(uv-vec2(anchor,.48))*scale+vec2(.55,.583);
+ vec2 st=uv;
  st+=.003*ink*flow;
- vec2 tex=vec2(1.-st.x,st.y);
+ vec2 tex=st;
  float l=texture(plate,tex).r;
  float grain=noise(p);
- vec2 q=st*vec2(2050.,1270.);
+ vec2 q=st*vec2(1647.,1092.);
  float bend=1.5*sin(q.x*.026+sin(q.y*.04))+1.9*sin(q.y*.019+time*.24)
             +.45*sin(q.y*.083+q.x*.061)+.38*(grain-.5);
  q+=bend+2.6*flow*ink+.38*sin(time*.8+q.yx*.035);

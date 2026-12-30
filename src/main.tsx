@@ -1,3 +1,4 @@
+import { Player } from "./Player";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -48,12 +49,12 @@ const works = [
 ];
 const notes = [
   [
-    "The gaze",
-    "A single tear catches the light. Local contrast preserves its edge between the intersecting lines.",
+    "Saint Helena",
+    "An Atlantic island, Napoleon’s last home from 1815 to 1821.",
   ],
   [
-    "The forearm",
-    "Broad strokes follow the light on the arm. A second set of cuts builds up in the midtones.",
+    "The postcard",
+    "Fine lines turn the shoreline of the postcard into an engraving. Select Napoleon to open my GitHub profile.",
   ],
 ];
 function Chapter({ n, title }: { n: string; title: string }) {
@@ -151,7 +152,12 @@ function App() {
       <main>
         <section className="hero" id="top" onClick={() => annotate(-1)}>
           <motion.div className="picture" style={{ y }}>
-            <Engraving original={original} paused={paused} density={density} />
+            <Engraving
+              profile={github}
+              original={original}
+              paused={paused}
+              density={density}
+            />
           </motion.div>
           <header className="flex items-center justify-between">
             <a href="#top" className="brand flex items-center gap-4">
@@ -271,13 +277,7 @@ function App() {
               <ArrowDown size={17} />
               Scroll to explore
             </a>
-            <a
-              className="caption"
-              href="https://commons.wikimedia.org/wiki/File:Alexandre_Cabanel_-_Fallen_Angel.jpg"
-            >
-              <em>The Fallen Angel</em>
-              <span>Alexandre Cabanel, 1847</span>
-            </a>
+            <Player />
             <button
               disabled={original}
               className="freeze flex items-center gap-3 label"
@@ -350,7 +350,12 @@ function App() {
         <section className="page" id="experiments">
           <Chapter n="3" title="Experiments" />
           <div className="lab">
-            <Engraving original={false} paused={paused} density={density} />
+            <Engraving
+              profile={github}
+              original={false}
+              paused={paused}
+              density={density}
+            />
           </div>
           <div className="controls flex items-center justify-between flex-wrap gap-6">
             <label className="flex items-center gap-4">
